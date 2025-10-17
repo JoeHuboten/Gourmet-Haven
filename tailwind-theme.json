@@ -1,0 +1,69 @@
+{
+  "theme": {
+    "colors": {
+      "primary": "#e2b714",
+      "primary-hover": "#f0c138",
+      "background": "#323437",
+      "surface": "#2c2e31",
+      "text-main": "#d1d0c5",
+      "text-subtle": "#646669",
+      "text-disabled": "#4a4c4f",
+      "error": "#ca4754",
+      "success": "#7e9722"
+    },
+    "fontFamily": {
+      "sans": ["Roboto Mono", "monospace"]
+    }
+  },
+  "components": {
+    "page": {
+      "container": "bg-background text-text-main min-h-screen flex flex-col font-sans"
+    },
+    "header": {
+      "wrapper": "bg-background flex justify-between items-center p-4 border-b border-surface",
+      "logo": "text-2xl font-bold text-text-main",
+      "nav": "flex items-center gap-6",
+      "navLink": "text-text-subtle hover:text-text-main transition-colors duration-200",
+      "iconButton": "text-xl text-text-subtle hover:text-text-main transition-colors duration-200"
+    },
+    "footer": {
+      "wrapper": "bg-background flex justify-between items-center p-3 text-sm text-text-subtle",
+      "links": "flex items-center gap-4",
+      "link": "hover:text-text-main transition-colors duration-200",
+      "keyHint": "bg-surface text-text-subtle rounded px-2 py-1"
+    },
+    "authForm": {
+      "container": "w-full max-w-sm mx-auto",
+      "title": "text-lg font-semibold text-text-main mb-4",
+      "input": "w-full bg-surface text-text-main placeholder-text-subtle p-2 rounded border border-transparent focus:border-primary focus:outline-none",
+      "button": "w-full bg-primary text-background font-bold p-2 rounded hover:bg-primary-hover transition-colors duration-200",
+      "secondaryButton": "w-full bg-surface text-text-main font-bold p-2 rounded hover:bg-opacity-80 transition-colors duration-200",
+      "divider": "text-center text-text-subtle my-2",
+      "checkboxLabel": "flex items-center gap-2 text-text-main"
+    },
+    "typingTest": {
+      "textContainer": "text-2xl tracking-wider text-text-subtle max-w-4xl leading-relaxed",
+      "correctText": "text-text-main",
+      "incorrectText": "text-error",
+      "cursor": "border-l-2 border-primary animate-pulse"
+    },
+    "modal": {
+      "overlay": "fixed inset-0 bg-background bg-opacity-80 flex items-center justify-center",
+      "content": "bg-surface p-6 rounded-lg shadow-lg max-w-lg w-full",
+      "title": "text-xl font-bold text-text-main mb-4",
+      "body": "text-text-main",
+      "buttonGroup": "flex justify-start gap-4 mt-6",
+      "button": "bg-background text-text-main px-4 py-2 rounded hover:bg-opacity-80"
+    },
+    "stats": {
+      "container": "text-center",
+      "value": "text-4xl font-bold text-primary",
+      "label": "text-lg text-text-subtle"
+    },
+    "buttons": {
+      "primary": "bg-primary text-background font-bold py-2 px-4 rounded hover:bg-primary-hover transition-colors duration-200",
+      "secondary": "bg-surface text-text-main py-2 px-4 rounded hover:bg-opacity-80 transition-colors duration-200",
+      "ghost": "bg-transparent text-text-subtle hover:text-text-main py-2 px-4 rounded transition-colors duration-200"
+    }
+  }
+}

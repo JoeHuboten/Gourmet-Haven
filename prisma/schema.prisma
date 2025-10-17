@@ -1,0 +1,55 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for customer authentication
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  password     String        // Hashed password
+  phone        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  reservations Reservation[]
+}
+
+// Reservation model
+model Reservation {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestName   String   // For non-registered users
+  guestEmail  String   // For non-registered users
+  guestPhone  String   // For non-registered users
+  date        DateTime
+  time        String   // Stored as "HH:MM" format
+  partySize   Int
+  status      String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([date, time])
+}
+
+// Restaurant settings model
+model RestaurantSettings {
+  id                String   @id @default(cuid())
+  openingTime       String   @default("11:00") // HH:MM format
+  closingTime       String   @default("22:00") // HH:MM format
+  slotDuration      Int      @default(30) // Minutes per slot
+  maxCapacity       Int      @default(50) // Total seating capacity
+  maxPartySize      Int      @default(10)
+  advanceBookingDays Int     @default(30) // How many days in advance can book
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
